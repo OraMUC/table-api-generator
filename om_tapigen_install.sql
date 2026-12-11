@@ -12,7 +12,7 @@ begin
   select replace(regexp_substr(min(version), '\d+\.\d+'), '.', null) as db_version
     into v_db_version
     from product_component_version
-   where product like 'Oracle Database%';
+   where product like 'Oracle%Database%';
   if to_number(v_db_version) < 121 then
     raise_application_error (-20000, 'Unsupported DB version detected: Sorry, you need to have 12.1 or higher for our table API generator :-(');
   end if;
@@ -20,7 +20,7 @@ begin
     execute immediate q'[
       select replace(regexp_substr(min(version_full), '\d+\.\d+'), '.', null) as db_version
         from product_component_version
-       where product like 'Oracle Database%' ]'
+       where product like 'Oracle%Database%' ]'
       into v_db_version;
   end if;
   -- Show unset compiler flags as errors (results for example in errors like "PLW-06003: unknown inquiry directive '$$DB_VERSION'")
