@@ -7,7 +7,7 @@
     "url": "https://github.com/OraMUC/table-api-generator.git"
   },
   "scripts": {
-    "prebuild": "npx ploc --in src/OM_TAPIGEN.pks --out README.md && node docs/build.js",
+    "prebuild": "npx ploc --in src/OM_TAPIGEN.pks --out README.md && node docs/build.mjs",
     "build": "node src/build.js",
     "postbuild": "sqlplus -S /nolog @test/run om_tapigen_install.sql && echo tapigen was compiled > test/tapigen_compiled_trigger",
     "watch-src": "chokidar src/* --initial -c \"npm run build\"",
@@ -16,8 +16,8 @@
   },
   "devDependencies": {
     "chokidar-cli": "^3.0.0",
-    "glob": "^7.1.6",
+    "glob": "^15.0.9",
     "markdown-toc": "^1.2.0",
-    "ploc": "^0.6.2"
+    "ploc": "^0.9.1"
   }
 }
