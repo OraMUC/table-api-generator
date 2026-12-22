@@ -9,9 +9,9 @@
   "scripts": {
     "prebuild": "npx ploc --in src/OM_TAPIGEN.pks --out README.md && node docs/build.js",
     "build": "node src/build.js",
-    "postbuild": "echo exit | sqlplus -S /@playground @om_tapigen_install.sql && echo tapigen was compiled > test/tapigen_compiled_trigger",
+    "postbuild": "sqlplus -S /nolog @test/run om_tapigen_install.sql && echo tapigen was compiled > test/tapigen_compiled_trigger",
     "watch-src": "chokidar src/* --initial -c \"npm run build\"",
-    "test": "cd test && echo exit | sqlplus -S /@playground @compile_and_run_tests.sql && cd ..",
+    "test": "sqlplus -S /nolog @test/run test/compile_and_run_tests.sql",
     "watch-test": "chokidar test/* --initial -c \"npm run test\""
   },
   "devDependencies": {
