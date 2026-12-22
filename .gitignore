@@ -1,4 +1,4 @@
-
 .vscode/settings.json
 node_modules
+test/config.sql
 test/tapigen_compiled_trigger

@@ -21,6 +21,7 @@ Please use for all comments, discussions, feature requests or bug reports the Gi
 
 <!-- toc -->
 
+- [0.6.4 (2026-12-22)](#064-2026-12-22)
 - [0.6.3 (2023-08-15)](#063-2023-08-15)
 - [0.6.2 (2023-04-23)](#062-2023-04-23)
 - [0.6.1 (2022-03-06)](#061-2022-03-06)
@@ -35,6 +36,10 @@ Please use for all comments, discussions, feature requests or bug reports the Gi
 - [0.1.0 (not published)](#010-not-published)
 
 <!-- tocstop -->
+
+## 0.6.4 (2026-12-22)
+
+- Fixed #64: Fix installation on newer Oracle AI Database releases - Thanks to Javier (https://github.com/jtsoya539) for reporting the issue
 
 ## 0.6.3 (2023-08-15)
 
