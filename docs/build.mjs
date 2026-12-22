@@ -1,9 +1,10 @@
-const fs   = require('fs')
-const glob = require('glob');
-const toc  = require('markdown-toc');
+import { readFileSync, writeFileSync } from 'node:fs';
+import { globSync } from 'glob';
+import toc from 'markdown-toc';
+
 const navRegex = /<!-- *nav *-->[\s\S]*?<!-- *navstop *-->/gi;
 const renderNavigation = function (type) {
-    var menu = '';
+    let menu = '';
     const entries = [
         {top:true,  name:"Index",                                 file:"README.md"},
         {top:true,  name:"Changelog",                             file:"changelog.md"},
@@ -30,20 +31,17 @@ const renderNavigation = function (type) {
 };
 
 console.log('BUILD DOCS NAVIGATION');
-glob('docs/*.md', function (err, files) {
-    if (err) throw err;
-    files.forEach(function (file) {
-        var content = fs.readFileSync(file, 'utf8');
-        console.log('- process file ' + file);
-        if (file === 'docs/README.md') {
-            content = content.replace(navRegex, renderNavigation('index'));
-        }
-        else {
-            content = content.replace(navRegex, renderNavigation('top'));
-            content = toc.insert(content, {maxdepth: 2, bullets: '-'});
-        }
-        fs.writeFileSync(file, content);
-    });
+globSync('docs/*.md').forEach(function (file) {
+    let content = readFileSync(file, 'utf8');
+    console.log('- process file ' + file);
+    if (file === 'docs/README.md') {
+        content = content.replace(navRegex, renderNavigation('index'));
+    }
+    else {
+        content = content.replace(navRegex, renderNavigation('top'));
+        content = toc.insert(content, {maxdepth: 2, bullets: '-'});
+    }
+    writeFileSync(file, content);
 });
 
 

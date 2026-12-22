@@ -21,6 +21,7 @@ Please use for all comments, discussions, feature requests or bug reports the Gi
 
 <!-- toc -->
 
+- [0.6.5 (2026-12-22)](#065-2026-12-22)
 - [0.6.4 (2026-12-22)](#064-2026-12-22)
 - [0.6.3 (2023-08-15)](#063-2023-08-15)
 - [0.6.2 (2023-04-23)](#062-2023-04-23)
@@ -36,6 +37,10 @@ Please use for all comments, discussions, feature requests or bug reports the Gi
 - [0.1.0 (not published)](#010-not-published)
 
 <!-- tocstop -->
+
+## 0.6.5 (2026-12-22)
+
+- Update dev dependencies
 
 ## 0.6.4 (2026-12-22)
 
