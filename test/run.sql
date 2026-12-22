@@ -4,7 +4,7 @@ whenever oserror exit failure
 
 define SCRIPT=&1
 
--- The file tests/config.sql is Git ignored.
+-- The file test/config.sql is Git ignored.
 -- Create an own one with your connection details like so:
 -- define CONNECT_STRING="user/pass@//host:port/service"
 @test/config.sql
